@@ -1,0 +1,31 @@
+---
+description: Engineering standards — TypeScript, quality, git hygiene
+alwaysApply: true
+---
+
+# Engineering standards
+
+## TypeScript & React
+
+- Strict TypeScript; avoid `any`. Prefer precise props and discriminated unions.
+- Functional components only. Colocate hooks, styles, and small helpers with the feature.
+- Prefer modern React patterns already in the template (e.g. `useEffectEvent`, `startTransition`). Do not add `useMemo`/`useCallback` by default.
+- Handle loading and error states explicitly for async UI.
+
+## Code quality
+
+- Match existing naming, folder layout, and styling approach inside the template you edit.
+- Keep diffs focused — no drive-by refactors or unrelated file churn.
+- No secrets in git. Use `.env.example` with placeholder values only.
+- Every new template needs a short `README.md` (purpose + how to run).
+
+## Dependencies
+
+- Add dependencies only when needed; prefer platform/CSS before new libraries.
+- Pin major versions thoughtfully; use the workspace pnpm install flow.
+- Do not introduce a second package manager lockfile (npm/yarn) at the root.
+
+## Git
+
+- Commit only when asked. Do not push unless asked.
+- Never commit `node_modules/`, build output, or real `.env` files.

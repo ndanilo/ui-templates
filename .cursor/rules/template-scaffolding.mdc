@@ -1,0 +1,20 @@
+---
+description: How to scaffold a new independent template in this monorepo
+globs: templates/**
+alwaysApply: false
+---
+
+# New template checklist
+
+When creating `templates/<name>/`:
+
+1. **Name** — `kebab-case`; `package.json` `"name"` matches folder.
+2. **Scaffold** — Vite `react-ts` unless the user specifies otherwise.
+3. **Scripts** — `dev`, `build`, `lint`, `typecheck`, `clean`.
+4. **Tokens first** — CSS variables for color, typography, spacing before large layout work.
+5. **README** — purpose, stack, `pnpm --filter <name> dev`.
+6. **Independence** — zero imports from other templates.
+7. **Design rules** — follow `ui-design` and `react-components` rules.
+8. **Verify** — `pnpm --filter <name> typecheck` and `build` succeed.
+
+Do not add root app code. Do not create a shared UI package unless explicitly requested.

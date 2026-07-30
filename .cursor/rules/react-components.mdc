@@ -1,0 +1,53 @@
+---
+description: React component structure, props, a11y, and styling specs
+globs: templates/**/*.{tsx,jsx,ts,css,module.css}
+alwaysApply: false
+---
+
+# Component specification
+
+## Structure
+
+- One component per file; name matches file (`Hero.tsx` → `Hero`).
+- Colocate: `Component.tsx`, optional `Component.module.css`, optional `useThing.ts`.
+- Keep components presentational when possible; lift data fetching to route/page or hooks.
+
+```tsx
+// ✅ Props are explicit and minimal
+type ButtonProps = {
+  children: React.ReactNode;
+  variant?: "primary" | "ghost";
+  onClick?: () => void;
+  disabled?: boolean;
+};
+```
+
+## API design
+
+- Prefer composition (`children`) over render-prop soup.
+- Boolean props should read as affirmatives (`disabled`, `open`) — avoid `isDisabled`/`isOpen` unless matching an existing design system.
+- Do not forward sprawling HTML attribute bags unless building a primitive; extend narrowly.
+- Export public types next to the component.
+
+## Accessibility
+
+- Use semantic elements (`button`, `nav`, `main`, `header`) — not clickable `div`s.
+- Icon-only controls need an accessible name (`aria-label` or visually hidden text).
+- Manage focus for dialogs/menus; do not remove focus outlines without a visible replacement.
+- Images that convey meaning need `alt`; decorative images use `alt=""`.
+
+## Styling
+
+- Follow the template’s existing approach (CSS Modules vs Tailwind vs tokens).
+- Put design tokens on `:root` or a theme wrapper; avoid hard-coded one-off hex scattered in JSX.
+- Prefer logical properties and fluid type/spacing where the template already does.
+
+## Anti-patterns
+
+```tsx
+// ❌ Generic AI card grid with vague copy
+<div className="card"><h3>Feature</h3><p>Lorem ipsum</p></div>
+
+// ✅ Specific content + structure that serves one section job
+<section aria-labelledby="pricing-heading">...</section>
+```

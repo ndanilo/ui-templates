@@ -1,0 +1,29 @@
+---
+description: Monorepo layout and isolation rules for ui-templates
+alwaysApply: true
+---
+
+# Project structure
+
+This is a **pnpm workspace** of independent React UI templates.
+
+## Layout
+
+- Root holds workspace config only — no app UI code.
+- Each template lives in `templates/<kebab-case-name>/` as a full Vite + React + TS app.
+- Package `name` must match the folder name.
+- Required scripts: `dev`, `build`, `lint`, `typecheck`, `clean`.
+
+## Isolation
+
+```tsx
+// ❌ BAD — cross-template import
+import { Button } from "../../other-template/src/Button";
+
+// ✅ GOOD — local to the template
+import { Button } from "./components/Button";
+```
+
+- Never share runtime modules between templates unless a shared package is explicitly added later.
+- Put conventions in `.cursor/rules/` and docs, not in ad-hoc copy-paste between apps.
+- Prefer editing one template per task; do not refactor siblings “for consistency” unless asked.

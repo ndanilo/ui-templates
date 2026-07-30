@@ -1,0 +1,35 @@
+---
+description: UI design rules for visually led React templates
+globs: templates/**/*.{tsx,jsx,css,scss,module.css}
+alwaysApply: false
+---
+
+# UI design
+
+## First viewport
+
+- One composition — not a widget dashboard (unless the template is a dashboard).
+- Brand/product name is hero-level, not only nav text. If removing nav makes it brand-agnostic, branding is too weak.
+- Hero budget: brand, one headline, one short support line, one CTA group, one dominant visual.
+- Full-bleed hero by default on landing/promotional surfaces. No inset hero cards, side-panel heroes, or floating media blocks unless required.
+- No overlays on hero media: badges, chips, promo stickers, floating labels.
+
+## Layout & sections
+
+- One job per section: one purpose, one headline, usually one short supporting sentence.
+- Default: no cards. Cards only when they wrap a real interaction. If border/shadow/radius add nothing, remove them.
+- Reduce clutter: no pill clusters, stat strips, icon rows, or competing text blocks in the hero.
+
+## Visual language
+
+- Expressive fonts — avoid Inter, Roboto, Arial, system-ui as the display voice.
+- Atmosphere via gradient, image, or subtle pattern — not a flat single fill alone.
+- Real imagery/context as the visual anchor; abstract gradients are not enough as the main idea.
+- Define CSS variables early (color, type, space, radius). Pick a clear direction.
+- Avoid AI-default looks: purple-on-white / purple–indigo themes; warm cream + terracotta serif; broadsheet hairline dense columns; glow soup; emoji decoration.
+
+## Motion & responsive
+
+- Ship 2–3 intentional motions for presence/hierarchy — not noise.
+- Respect `prefers-reduced-motion`.
+- First viewport must work on mobile and desktop without horizontal scroll.

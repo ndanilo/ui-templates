@@ -1,0 +1,16 @@
+---
+description: Accessibility baseline for template UI work
+globs: templates/**/*.{tsx,jsx,html}
+alwaysApply: false
+---
+
+# Accessibility
+
+- Semantic landmarks: `header`, `nav`, `main`, `footer`, `section` with names when helpful.
+- Every interactive control is keyboard reachable; visible focus styles required.
+- Do not use `div`/`span` with `onClick` when `button` or `a` fits.
+- Pair inputs with `<label>`; use `aria-*` only when native semantics are insufficient.
+- Decorative images: `alt=""`. Informative images: concise `alt`.
+- Honor `prefers-reduced-motion` for animations and parallax.
+- Aim for WCAG AA contrast on text and essential icons.
+- Announce important UI state changes (e.g. form errors) with accessible text, not color alone.

@@ -1,0 +1,19 @@
+{
+  "name": "ui-templates",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Monorepo hosting independent React UI templates",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter \"./templates/**\" --parallel dev",
+    "build": "pnpm --filter \"./templates/**\" --parallel build",
+    "lint": "pnpm --filter \"./templates/**\" --parallel lint",
+    "typecheck": "pnpm --filter \"./templates/**\" --parallel typecheck",
+    "clean": "pnpm --filter \"./templates/**\" --parallel clean"
+  },
+  "devDependencies": {}
+}
