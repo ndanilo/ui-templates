@@ -22,8 +22,8 @@ alwaysApply: true
 ## Dependencies
 
 - Add dependencies only when needed; prefer platform/CSS before new libraries.
-- Pin major versions thoughtfully; use the workspace pnpm install flow.
-- Do not introduce a second package manager lockfile (npm/yarn) at the root.
+- Pin major versions thoughtfully; use `npm install` from the repo root.
+- Do not introduce a second package manager lockfile (pnpm/yarn) at the root.
 
 ## Git
 

@@ -18,7 +18,7 @@ Add a **self-contained** Vite + React + TypeScript app at `templates/<kebab-case
 2. **Scaffold** (from repo root):
 
 ```bash
-pnpm create vite templates/<name> --template react-ts
+npm create vite@latest templates/<name> -- --template react-ts
 ```
 
 3. **Normalize `package.json`**
@@ -38,7 +38,7 @@ pnpm create vite templates/<name> --template react-ts
 }
 ```
 
-4. **Install** — `pnpm install` from repo root.
+4. **Install** — `npm install` from repo root.
 5. **Design foundation** before pages of JSX:
    - CSS variables on `:root` (color, type, space)
    - Distinct typography (not Inter/Roboto/Arial/system as display voice)
@@ -51,8 +51,8 @@ pnpm create vite templates/<name> --template react-ts
 8. **Verify**:
 
 ```bash
-pnpm --filter <name> typecheck
-pnpm --filter <name> build
+npm run typecheck -w <name>
+npm run build -w <name>
 ```
 
 ## Do not
@@ -64,7 +64,7 @@ pnpm --filter <name> build
 
 ## Done when
 
-- Template runs via `pnpm --filter <name> dev`
+- Template runs via `npm run dev -w <name>`
 - Build and typecheck pass
 - README exists
 - Visual direction is intentional and template-specific

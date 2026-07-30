@@ -3,9 +3,10 @@
 ## Setup
 
 ```bash
-corepack enable
-pnpm install
+npm install
 ```
+
+Requires Node.js >= 24.
 
 ## Workflow
 
@@ -15,9 +16,9 @@ pnpm install
 4. Run checks for the template you touched:
 
 ```bash
-pnpm --filter <name> lint
-pnpm --filter <name> typecheck
-pnpm --filter <name> build
+npm run lint -w <name>
+npm run typecheck -w <name>
+npm run build -w <name>
 ```
 
 5. Open a PR with a short summary of *why* and how to preview the template.

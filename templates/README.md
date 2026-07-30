@@ -15,10 +15,10 @@ Each subdirectory is an **independent** React application.
 ## Create one
 
 ```bash
-pnpm create vite templates/my-template --template react-ts
+npm create vite@latest templates/my-template -- --template react-ts
 # then set package.json name to "my-template" and add lint/typecheck/clean scripts
-pnpm install
-pnpm --filter my-template dev
+npm install
+npm run dev -w my-template
 ```
 
 Or follow the Cursor skill: `.cursor/skills/create-ui-template/SKILL.md`.
@@ -26,7 +26,7 @@ Or follow the Cursor skill: `.cursor/skills/create-ui-template/SKILL.md`.
 ## Preview all
 
 ```bash
-pnpm --filter "./templates/**" --parallel dev
+npm run dev --workspaces --if-present
 ```
 
-> Note: parallel `dev` starts every template; prefer filtering a single name during day-to-day work.
+> Note: that starts every template; prefer `-w <name>` during day-to-day work.

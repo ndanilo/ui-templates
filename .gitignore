@@ -4,6 +4,8 @@ node_modules/
 .yarn/
 .yarn/cache
 .pnp.*
+pnpm-lock.yaml
+yarn.lock
 
 # Builds
 dist/

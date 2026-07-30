@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Project structure
 
-This is a **pnpm workspace** of independent React UI templates.
+This is an **npm workspaces** monorepo of independent React UI templates.
 
 ## Layout
 

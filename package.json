@@ -4,16 +4,18 @@
   "version": "0.0.0",
   "description": "Monorepo hosting independent React UI templates",
   "license": "MIT",
-  "packageManager": "pnpm@9.15.0",
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
+  "workspaces": [
+    "templates/*"
+  ],
   "scripts": {
-    "dev": "pnpm --filter \"./templates/**\" --parallel dev",
-    "build": "pnpm --filter \"./templates/**\" --parallel build",
-    "lint": "pnpm --filter \"./templates/**\" --parallel lint",
-    "typecheck": "pnpm --filter \"./templates/**\" --parallel typecheck",
-    "clean": "pnpm --filter \"./templates/**\" --parallel clean"
+    "dev": "npm run dev --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "clean": "npm run clean --workspaces --if-present"
   },
   "devDependencies": {}
 }

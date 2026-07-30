@@ -1,6 +1,6 @@
 # Agent guide — ui-templates
 
-This repository hosts **multiple independent React UI templates** in a pnpm workspace. Read this before creating or editing templates.
+This repository hosts **multiple independent React UI templates** in an npm workspaces monorepo. Read this before creating or editing templates.
 
 ## Goals
 
@@ -17,8 +17,8 @@ This repository hosts **multiple independent React UI templates** in a pnpm work
 | UI | React 19 + TypeScript (strict) |
 | Styling | CSS Modules or plain CSS with design tokens; Tailwind only if the template needs utility-first |
 | Routing | React Router when multi-page |
-| Package manager | pnpm (workspace) |
-| Node | >= 20 |
+| Package manager | npm (workspaces) |
+| Node | >= 24 |
 
 ## Where things live
 

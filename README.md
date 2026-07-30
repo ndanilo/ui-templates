@@ -4,13 +4,8 @@ Monorepo of **independent React UI templates**. Each template under `templates/`
 
 ## Requirements
 
-- Node.js >= 20
-- [pnpm](https://pnpm.io) 9+
-
-```bash
-corepack enable
-corepack prepare pnpm@9.15.0 --activate
-```
+- Node.js >= 24
+- npm (bundled with Node)
 
 ## Layout
 
@@ -27,12 +22,12 @@ ui-templates/
 
 | Command | Description |
 |---|---|
-| `pnpm install` | Install all workspace deps |
-| `pnpm --filter <name> dev` | Dev server for one template |
-| `pnpm --filter <name> build` | Production build for one template |
-| `pnpm build` | Build all templates |
-| `pnpm lint` | Lint all templates |
-| `pnpm typecheck` | Typecheck all templates |
+| `npm install` | Install all workspace deps |
+| `npm run dev -w <name>` | Dev server for one template |
+| `npm run build -w <name>` | Production build for one template |
+| `npm run build` | Build all templates |
+| `npm run lint` | Lint all templates |
+| `npm run typecheck` | Typecheck all templates |
 
 ## Adding a template
 
