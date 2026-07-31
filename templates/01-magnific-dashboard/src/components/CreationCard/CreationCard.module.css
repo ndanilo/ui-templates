@@ -1,0 +1,129 @@
+.card {
+  opacity: 0;
+  animation: rise 560ms var(--ease-out) forwards;
+}
+
+.hit {
+  width: 100%;
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.preview {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  isolation: isolate;
+  transition:
+    transform var(--duration-med) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.hit:hover .preview,
+.hit:focus-visible .preview {
+  transform: translateY(-3px);
+  border-color: rgba(212, 149, 106, 0.4);
+}
+
+.glow,
+.grain {
+  position: absolute;
+  inset: 0;
+}
+
+.grain {
+  opacity: 0.35;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.18), transparent 28%),
+    radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.08), transparent 24%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: auto, auto, 18px 18px, 18px 18px;
+  mix-blend-mode: soft-light;
+}
+
+.dune {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(232, 176, 120, 0.55), transparent 45%),
+    linear-gradient(160deg, #2a2118 0%, #8a5a38 48%, #c4a078 100%);
+}
+
+.harbor {
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(140, 190, 210, 0.45), transparent 42%),
+    linear-gradient(155deg, #152028 0%, #2f5a68 50%, #8fb4a8 100%);
+}
+
+.ember {
+  background:
+    radial-gradient(ellipse at 40% 70%, rgba(220, 90, 60, 0.4), transparent 40%),
+    linear-gradient(145deg, #1c1412 0%, #6a2e24 45%, #d4956a 100%);
+}
+
+.grove {
+  background:
+    radial-gradient(ellipse at 60% 20%, rgba(170, 210, 150, 0.35), transparent 40%),
+    linear-gradient(165deg, #121a14 0%, #2f4a38 52%, #7a9e8e 100%);
+}
+
+.mist {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(240, 235, 230, 0.35), transparent 45%),
+    linear-gradient(150deg, #1a1c20 0%, #5a5e66 48%, #d8d2c8 100%);
+}
+
+.slate {
+  background:
+    radial-gradient(ellipse at 25% 75%, rgba(100, 140, 200, 0.35), transparent 40%),
+    linear-gradient(160deg, #0e1218 0%, #243044 50%, #6a7f96 100%);
+}
+
+.meta {
+  display: grid;
+  gap: 0.15rem;
+  padding-inline: 0.15rem;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.detail {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    opacity: 1;
+    animation: none;
+  }
+
+  .hit:hover .preview,
+  .hit:focus-visible .preview {
+    transform: none;
+  }
+}

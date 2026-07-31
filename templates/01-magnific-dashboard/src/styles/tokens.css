@@ -1,0 +1,50 @@
+:root {
+  /* Surfaces */
+  --color-bg: #0c0d10;
+  --color-bg-elevated: #14161c;
+  --color-bg-soft: #1a1d26;
+  --color-border: rgba(245, 236, 224, 0.1);
+  --color-border-strong: rgba(245, 236, 224, 0.18);
+
+  /* Text */
+  --color-text: #f5ece0;
+  --color-text-muted: rgba(245, 236, 224, 0.62);
+  --color-text-faint: rgba(245, 236, 224, 0.38);
+
+  /* Accents — copper + sage (not purple) */
+  --color-accent: #d4956a;
+  --color-accent-hover: #e2a87d;
+  --color-accent-soft: rgba(212, 149, 106, 0.16);
+  --color-secondary: #7a9e8e;
+  --color-focus: #e8c9a8;
+
+  /* Type */
+  --font-display: "Syne", sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.35rem, 2vw, 1.75rem);
+  --text-hero: clamp(2.25rem, 5vw, 3.75rem);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --sidebar-width: 15.5rem;
+  --topbar-height: 3.75rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-med: 320ms;
+}
