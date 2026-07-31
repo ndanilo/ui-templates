@@ -41,6 +41,12 @@ playwright-report/
 test-results/
 blob-report/
 
+# Visual validation (skill: validate-visual-changes)
+templates/*/visual/actual/
+templates/*/visual/diff/
+templates/*/visual/report.json
+.cursor/skills/validate-visual-changes/scripts/node_modules/
+
 # Editors & OS
 .DS_Store
 Thumbs.db
@@ -72,3 +78,4 @@ Desktop.ini
 .tmp/
 *.tgz
 .pnpm-debug.log
+resources/temp/

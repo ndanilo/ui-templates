@@ -26,7 +26,7 @@ This repository hosts **multiple independent React UI templates** in an npm work
 |---|---|
 | `templates/<name>/` | One independent template |
 | `.cursor/rules/` | Persistent engineering & UI rules for agents |
-| `.cursor/skills/` | Repeatable workflows (e.g. create a template) |
+| `.cursor/skills/` | Repeatable workflows (scaffold, React engineering, UI/UX, visual validation) |
 | `AGENTS.md` | This file — agent orientation |
 | `CONTRIBUTING.md` | Human contribution workflow |
 
@@ -48,6 +48,32 @@ Prefer the project skill `.cursor/skills/create-ui-template/SKILL.md`. Minimum c
 3. Define CSS variables for color, type, spacing early.
 4. Ship intentional motion (2–3 purposeful animations), not noise.
 5. Document run/build in the template `README.md`.
+
+While implementing UI, follow `.cursor/skills/ui-ux-best-practices/SKILL.md` (hierarchy, a11y, responsive desktop/tablet/mobile) and `.cursor/skills/react-engineering/SKILL.md` (structure, reuse, TypeScript/React standards).
+
+## React engineering
+
+Prefer the project skill `.cursor/skills/react-engineering/SKILL.md` when implementing or reviewing React/TypeScript code inside a template.
+
+- Language habits (`const`, block scope), component reuse, modular architecture.
+- Hooks/state/effects, typing, maintainable folder layouts, evolution-friendly refactors.
+- Complements `.cursor/rules/engineering-standards.mdc` and `react-components.mdc`.
+
+## UI/UX best practices
+
+Prefer the project skill `.cursor/skills/ui-ux-best-practices/SKILL.md` when building or auditing template UI for UX quality and responsiveness.
+
+- Covers hierarchy, layout, typography, color, forms, motion, accessibility, and performance-as-UX.
+- Requires checks at mobile (~390), tablet (~768), and desktop (~1440).
+- For screenshot compare / reference matching, use `validate-visual-changes`.
+
+## Validating visual changes
+
+Prefer the project skill `.cursor/skills/validate-visual-changes/SKILL.md` for **hard** visual work: reproducing a reference mockup, layout/composition changes, or explicit screenshot/regression checks.
+
+- **Skip or light-check** obvious tweaks (color, shadow, radius, simple spacing, copy) — do not run the full Playwright pipeline by default.
+- Reference may come from a user image or Magnific MCP (`user-magnific`).
+- Full path: Playwright capture, compare, and UX visual pass; artifacts under `templates/<name>/visual/`.
 
 ## Rules to load
 
