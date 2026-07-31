@@ -254,13 +254,15 @@ Theme vs layout conflict: prefer **dashboard structure** from `dashboard-result`
 
 | Phase | Visual depth | Result | Notes |
 |---|---|---|---|
-| 0 Foundations | | | |
-| 1 App shell | | | |
-| 2 KPI row | | | |
-| 3 AI insights | | | |
-| 4 Charts | | | |
-| 5 Responsive | | | |
-| 6 Done | | | |
+| 0 Foundations | light | PASS | Tokens, fonts, scripts, expected PNGs synced |
+| 1 App shell | full (vision) | PASS* | Sidebar + header + responsive menu; *pixel vs light golden waived (theme override) |
+| 2 KPI row | full (vision) | PASS* | Balance / inflows / outflows + CTAs |
+| 3 AI insights | full (vision) | PASS* | Insights + Ask glass field |
+| 4 Charts | full (vision) | PASS* | Cashflow bars + spending ring |
+| 5 Responsive | full (vision) | PASS* | Mobile menu + stacked KPIs captured |
+| 6 Done | — | PASS | typecheck/build/lint green; README updated |
+
+\* Pixelmatch vs `visual/expected/dashboard-result.png` fails (~96%) because the golden is a **light** Vela mock while implementation uses the **dark glass** theme reference. Gate uses **structure/UX vision review** per PRD theme-vs-layout rule. Capture artifacts: `visual/actual/desktop.png`, `visual/actual/mobile.png`.
 
 ---
 

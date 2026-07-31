@@ -1,49 +1,55 @@
 :root {
-  /* Surfaces */
-  --color-bg: #0c0d10;
-  --color-bg-elevated: #14161c;
-  --color-bg-soft: #1a1d26;
-  --color-border: rgba(245, 236, 224, 0.1);
-  --color-border-strong: rgba(245, 236, 224, 0.18);
+  /* Theme from template-color-image (VaultX-like dark glass) */
+  --color-bg: #07060c;
+  --color-bg-elevated: #0e0b16;
+  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-surface-strong: rgba(255, 255, 255, 0.07);
+  --color-glass: rgba(22, 16, 36, 0.72);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-strong: rgba(255, 255, 255, 0.18);
 
-  /* Text */
-  --color-text: #f5ece0;
-  --color-text-muted: rgba(245, 236, 224, 0.62);
-  --color-text-faint: rgba(245, 236, 224, 0.38);
+  --color-text: #f7f4ff;
+  --color-text-muted: rgba(247, 244, 255, 0.62);
+  --color-text-faint: rgba(247, 244, 255, 0.4);
 
-  /* Accents — copper + sage (not purple) */
-  --color-accent: #d4956a;
-  --color-accent-hover: #e2a87d;
-  --color-accent-soft: rgba(212, 149, 106, 0.16);
-  --color-secondary: #7a9e8e;
-  --color-focus: #e8c9a8;
+  --color-accent: #a855f7;
+  --color-accent-2: #6366f1;
+  --color-accent-hot: #d946ef;
+  --color-accent-soft: rgba(168, 85, 247, 0.18);
+  --color-success: #34d399;
+  --color-success-soft: rgba(52, 211, 153, 0.14);
+  --color-chart-a: #c4b5fd;
+  --color-chart-b: #22d3ee;
+  --color-focus: #e9d5ff;
 
-  /* Type */
-  --font-display: "Syne", sans-serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+
   --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: clamp(1.35rem, 2vw, 1.75rem);
-  --text-hero: clamp(2.25rem, 5vw, 3.75rem);
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.35rem;
+  --text-2xl: clamp(1.6rem, 2vw, 2rem);
+  --text-3xl: clamp(1.85rem, 2.4vw, 2.35rem);
 
-  /* Space */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
-  --sidebar-width: 15.5rem;
-  --topbar-height: 3.75rem;
-  --radius-sm: 0.375rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.125rem;
+  --space-5: 1.25rem;
+  --space-6: 1.75rem;
+  --space-7: 2.5rem;
+  --space-8: 3.5rem;
 
-  /* Motion */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.85rem;
+  --radius-lg: 1.15rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 999px;
+
+  --sidebar-width: 16.5rem;
+  --shadow-glow: 0 0 40px rgba(168, 85, 247, 0.22);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 160ms;
   --duration-med: 320ms;

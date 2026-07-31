@@ -1,86 +1,124 @@
 export type NavId =
-  | "create"
-  | "library"
-  | "upscale"
-  | "projects"
-  | "workflows";
+  | "dashboard"
+  | "cashflow"
+  | "reports"
+  | "transactions"
+  | "payouts"
+  | "incoming"
+  | "account"
+  | "invoices"
+  | "customers"
+  | "integrations"
+  | "security";
 
-export type CreationTone = "dune" | "harbor" | "ember" | "grove" | "mist" | "slate";
-
-export type Creation = {
-  id: string;
-  title: string;
-  meta: string;
-  tone: CreationTone;
+export type NavItem = {
+  id: NavId;
+  label: string;
+  badge?: number;
 };
 
-export type QuickTool = {
+export type NavGroup = {
   id: string;
   label: string;
-  description: string;
+  items: NavItem[];
 };
 
-export const NAV_ITEMS: { id: NavId; label: string }[] = [
-  { id: "create", label: "Create" },
-  { id: "library", label: "Library" },
-  { id: "upscale", label: "Upscale" },
-  { id: "projects", label: "Projects" },
-  { id: "workflows", label: "Workflows" },
-];
-
-export const CREATIONS: Creation[] = [
+export const NAV_GROUPS: NavGroup[] = [
   {
-    id: "c1",
-    title: "Coastal glass house",
-    meta: "Upscale · 4×",
-    tone: "harbor",
+    id: "overview",
+    label: "Overview",
+    items: [
+      { id: "dashboard", label: "Dashboard" },
+      { id: "cashflow", label: "Cashflow" },
+      { id: "reports", label: "Reports & Insights" },
+    ],
   },
   {
-    id: "c2",
-    title: "Desert pavilion dusk",
-    meta: "Generate · 16:9",
-    tone: "dune",
+    id: "money",
+    label: "Money",
+    items: [
+      { id: "transactions", label: "Transactions", badge: 12 },
+      { id: "payouts", label: "Payouts" },
+      { id: "incoming", label: "Incoming Payments" },
+      { id: "account", label: "Business Account" },
+      { id: "invoices", label: "Invoices", badge: 3 },
+    ],
   },
   {
-    id: "c3",
-    title: "Studio still life",
-    meta: "Relight · warm",
-    tone: "ember",
-  },
-  {
-    id: "c4",
-    title: "Forest path haze",
-    meta: "Generate · 3:4",
-    tone: "grove",
-  },
-  {
-    id: "c5",
-    title: "Porcelain geometry",
-    meta: "Variations · 3",
-    tone: "mist",
-  },
-  {
-    id: "c6",
-    title: "Night market lane",
-    meta: "Upscale · 2×",
-    tone: "slate",
+    id: "manage",
+    label: "Manage",
+    items: [
+      { id: "customers", label: "Customers" },
+      { id: "integrations", label: "Integrations" },
+      { id: "security", label: "Security & Access" },
+    ],
   },
 ];
 
-export const QUICK_TOOLS: QuickTool[] = [
+export type CashflowMonth = {
+  month: string;
+  inflow: number;
+  outflow: number;
+};
+
+export const CASHFLOW: CashflowMonth[] = [
+  { month: "Jan", inflow: 42, outflow: 28 },
+  { month: "Feb", inflow: 38, outflow: 31 },
+  { month: "Mar", inflow: 51, outflow: 34 },
+  { month: "Apr", inflow: 46, outflow: 30 },
+  { month: "May", inflow: 58, outflow: 41 },
+  { month: "Jun", inflow: 62, outflow: 39 },
+  { month: "Jul", inflow: 55, outflow: 44 },
+  { month: "Aug", inflow: 67, outflow: 48 },
+  { month: "Sep", inflow: 61, outflow: 43 },
+  { month: "Oct", inflow: 72, outflow: 50 },
+  { month: "Nov", inflow: 69, outflow: 47 },
+  { month: "Dec", inflow: 78, outflow: 52 },
+];
+
+export type Insight = {
+  id: string;
+  category: string;
+  body: string;
+  action: string;
+};
+
+export const INSIGHTS: Insight[] = [
   {
-    id: "t1",
-    label: "Text to image",
-    description: "Start from a prompt with model presets.",
+    id: "i1",
+    category: "Spend",
+    body: "Vendor spend is 12% above your 3-month average. Two invoices look ready to renegotiate.",
+    action: "Review spend",
   },
   {
-    id: "t2",
-    label: "Enhance",
-    description: "Upscale and recover detail from a still.",
+    id: "i2",
+    category: "Receivables",
+    body: "Three invoices totaling $8,420 are past due. A gentle nudge usually clears them in 5 days.",
+    action: "Follow up",
   },
   {
-    id: "t3",
-    label: "Open library",
-    description: "Characters, styles, and reusable assets.",
+    id: "i3",
+    category: "Forecast",
+    body: "Cash runway stays healthy if outflows hold. July looks like a strong surplus month.",
+    action: "Open forecast",
   },
 ];
+
+export type SpendCategory = {
+  id: string;
+  label: string;
+  percent: number;
+  amount: string;
+};
+
+export const SPEND_CATEGORIES: SpendCategory[] = [
+  { id: "s1", label: "Vendors", percent: 94, amount: "$18.4k" },
+  { id: "s2", label: "Salaries", percent: 82, amount: "$12.1k" },
+  { id: "s3", label: "Marketing", percent: 61, amount: "$5.6k" },
+];
+
+export const USER = {
+  name: "Ilias Miah",
+  email: "ilias@magnific.studio",
+  initials: "IM",
+};

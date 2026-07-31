@@ -1,12 +1,14 @@
 # Magnific dashboard
 
-Creative studio dashboard template for browsing creations, jumping into generate/upscale flows, and navigating a Magnific-style workspace.
+Dark-glass product dashboard template for Magnific. Layout follows a Vela-style finance shell (sidebar, KPIs, AI insights, cashflow, spending); visual language follows the VaultX-like theme reference (purple–magenta glass, glow, frosted forms).
+
+See [PRD.md](./PRD.md) for phases, skills, and visual validation gates.
 
 ## Stack
 
 - Vite + React 19 + TypeScript (strict)
 - CSS Modules + design tokens
-- Google Fonts: Syne (display), DM Sans (UI)
+- Fonts: Space Grotesk (display), Manrope (UI)
 
 ## Run
 
@@ -27,8 +29,11 @@ npm run dev -w 01-magnific-dashboard
 | Lint | `npm run lint -w 01-magnific-dashboard` |
 | Clean | `npm run clean -w 01-magnific-dashboard` |
 
-## Design notes
+## Visual validation
 
-- Night-studio palette: charcoal surfaces, warm parchment text, copper accent, sage secondary
-- Dashboard shell with sidebar + top bar; mobile uses an off-canvas menu
-- Motion: hero entrance, staggered creation cards, soft stage glow (respects `prefers-reduced-motion`)
+```bash
+npm install --prefix .cursor/skills/validate-visual-changes/scripts
+npx --prefix .cursor/skills/validate-visual-changes/scripts playwright install chromium
+```
+
+Capture/compare commands are documented in `PRD.md`.
